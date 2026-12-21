@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tooth-segmentation
+    runtime: python
+    plan: free               # 512 MB works with the .tflite model; use 1c-2g (2 GB) for the .h5
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 2 --timeout 180
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MODEL_PATH
+        value: model/tooth_model.tflite
+      # - key: MODEL_URL        # set this if the model is hosted elsewhere
+      #   value: https://...

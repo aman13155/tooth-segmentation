@@ -1,0 +1,6 @@
+# Use instead of requirements.txt only if you serve the .h5 with full TensorFlow (needs 2 GB RAM).
+flask==3.0.3
+gunicorn==22.0.0
+tensorflow-cpu==2.18.0
+opencv-python-headless==4.10.0.84
+numpy<2.1
