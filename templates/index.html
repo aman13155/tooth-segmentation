@@ -93,6 +93,7 @@ button.go:hover,a.btn:hover{background:#0F1B27}
       <p id="cov" class="readout">Results appear here.</p>
       <div class="row">
         <a id="dl" class="btn" download="tooth-overlay.png" hidden>Download overlay</a>
+        <a id="dlm" class="btn" download="tooth-mask.png" hidden>Download mask</a>
         <button id="ai" class="go" type="button" hidden>Explain result</button>
       </div>
       <p id="aiOut" role="status"></p>
@@ -233,7 +234,7 @@ async function showExample(s){
 
 async function run(f){
   if(!f)return;
-  stopAll();manual=false;$("dl").hidden=true;$("triple").hidden=true;$("cov").textContent="";viz("scan");
+  stopAll();manual=false;$("dl").hidden=true;$("dlm").hidden=true;$("triple").hidden=true;$("cov").textContent="";viz("scan");
   stage.hidden=false;tag.textContent="Analyzing";
   base.src=URL.createObjectURL(f);over.removeAttribute("src");setPos(0);stage.classList.add("scanning");
   say("Analyzing the X-ray. The first run can take a minute while the model loads.");
@@ -246,7 +247,7 @@ async function run(f){
     base.src=d.original;over.src=await tint(d.mask);
     $("t1").src=d.original;$("t2").src=d.mask;$("t3").src=d.overlay;$("triple").hidden=false;
     stage.classList.remove("scanning");tag.textContent="Model prediction";viz("done");
-    $("dl").href=d.overlay;$("dl").hidden=false;last={coverage:d.coverage,regions:d.regions};
+    $("dl").href=d.overlay;$("dl").hidden=false;$("dlm").href=d.mask;$("dlm").hidden=false;last={coverage:d.coverage,regions:d.regions};
     $("aiOut").textContent="";$("ai").hidden=!CFG.gemini;say("Done. Drag the handle to compare.");
     countUp(d.coverage);
     if(calm)setPos(50);else tween(0,100,2200,()=>tween(100,50,900));
