@@ -1,51 +1,129 @@
-# Tooth segmentation web app
+# 🦷 AI-Based Tooth Segmentation
 
-## 1. Convert and add your model (fits in 512 MB)
-Run `convert_to_tflite.py` in your Kaggle notebook, download `tooth_model.tflite` from the
-Output panel and place it at `model/tooth_model.tflite`. Check the result looks right
-locally before deploying.
+An AI-powered web application for automated tooth segmentation from dental images. The project demonstrates how deep learning and web technologies can be combined to make dental image segmentation accessible through a simple, interactive interface.
 
-To serve the original `.h5` instead, use `requirements-tf.txt`, set `MODEL_PATH` to the .h5,
-and pick a 2 GB plan on Render.
+## 🌐 Live Demo
 
-If the file is over 100 MB, don't commit it to plain Git. Either use Git LFS, or host it
-(Kaggle Dataset / Hugging Face) and set the `MODEL_URL` environment variable on Render.
+**Website:** https://tooth-segmentation.onrender.com/
 
-## 2. (.h5 only) TensorFlow version
-Match Kaggle: `import tensorflow as tf; print(tf.__version__)`, then set it in `requirements-tf.txt`.
+## 📌 Project Overview
 
-## 3. Run locally
-    python -m venv .venv && source .venv/bin/activate
-    pip install -r requirements.txt
-    python app.py     # http://localhost:5000
+Tooth segmentation is an important task in dental image analysis, involving the identification and separation of tooth regions from surrounding structures.
 
-## 4. Deploy on Render
-1. Push this folder to a GitHub repo.
-2. Render dashboard: New > Blueprint (uses `render.yaml`), or New > Web Service with
-   Build `pip install -r requirements.txt` and Start
-   `gunicorn app:app --workers 1 --threads 2 --timeout 180`.
-3. The Free plan (512 MB) works with the .tflite model. Free services sleep after 15 minutes idle
-   and have 0.1 CPU, so the first request after a sleep is slow. Starter is also only 512 MB;
-   for more memory choose the 1c-2g (Standard) plan.
-4. Open the service URL. The first prediction is slow because the model loads then.
+This project aims to provide a web-based solution where users can access tooth segmentation functionality through an online interface without needing to run the entire application locally.
 
-## Sample images (optional, recommended)
-Run the "export samples" cell in Kaggle, download `samples.zip`, and unzip it into
-`static/samples/` (files: `sample1.jpg`, `sample1_mask.png`, ...). The page then shows an
-animated example and clickable samples. Check the dataset's license and that images are
-anonymized before publishing them.
+The application focuses on bringing AI-based image processing into a user-friendly environment and demonstrating the potential of deep learning in dental and medical image analysis.
 
-## Google features (all optional, switched on by environment variables)
-| Feature | Needs | Variables |
-|---|---|---|
-| Google Translate switcher | nothing | none (always on; sends page text, never the X-ray, to Google) |
-| Import from Google Drive | Google Cloud project: enable "Google Picker API" and "Google Drive API", create an OAuth Web client and an API key. Add your site URL under "Authorized JavaScript origins". Restrict the API key to your site URL. | `GOOGLE_CLIENT_ID`, `GOOGLE_API_KEY`, `GOOGLE_APP_ID` (the project number) |
-| "Explain result" with Gemini | API key from Google AI Studio | `GEMINI_API_KEY` (optional `GEMINI_MODEL`, default `gemini-3.5-flash`) |
+## ✨ Features
 
-Gemini receives only two numbers (teeth coverage and region count), never the image. Keep API keys in Render's
-Environment tab, never in the repo.
+- 🦷 AI-Based Tooth Segmentation
+- 🌐 Web-Based Application
+- 📤 Image Upload and Processing
+- 🔬 Automated Dental Image Analysis
+- 🖥️ User-Friendly Interface
+- ☁️ Cloud Deployment
+- 🚀 Accessible Through a Live Web Demo
 
-## Hosting on Google Cloud Run (alternative to Render, allows more memory)
-    gcloud run deploy tooth-seg --source . --region asia-south1 --memory 2Gi --allow-unauthenticated
-Uses the included `Dockerfile`. Set the same environment variables with `--set-env-vars`.
-Training stays in Kaggle; Colab is only needed if you want to retrain somewhere else.
+## 🎯 Objectives
+
+- Explore deep learning applications in dental image analysis.
+- Develop an automated approach for identifying tooth regions.
+- Integrate an AI model with a web-based application.
+- Make segmentation functionality accessible through an online platform.
+- Demonstrate the application of artificial intelligence in healthcare-related research.
+
+## 🛠️ Technologies Used
+
+The project may involve the following technologies depending on the implementation:
+
+- Python
+- Deep Learning / Computer Vision
+- Image Processing
+- Web Development
+- Machine Learning Model Integration
+- Render Cloud Hosting
+
+## 🚀 Live Application
+
+Visit the deployed application:
+
+👉 https://tooth-segmentation.onrender.com/
+
+## 💻 Getting Started
+
+### Prerequisites
+
+- Python 3.x
+- Git
+- Required project dependencies
+- A compatible environment for running the segmentation model
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd tooth-segmentation
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application using the startup command configured in your project.
+
+> Note: The exact installation and execution commands depend on the repository structure and framework.
+
+## 🔬 Application Workflow
+
+1. Open the web application.
+2. Upload the supported dental image.
+3. Submit the image for segmentation.
+4. Allow the application to process the input.
+5. View the segmentation output.
+6. Download or save the output if supported by the application.
+
+## 🏥 Applications
+
+- Dental image analysis
+- AI-assisted dental research
+- Medical image segmentation
+- Computer vision research
+- Deep learning experimentation
+
+## ⚠️ Disclaimer
+
+This project is intended for educational, research, and demonstration purposes.
+
+The segmentation output should not be considered a clinical diagnosis or a substitute for professional dental evaluation.
+
+## 🔮 Future Enhancements
+
+- Improve segmentation accuracy and generalization.
+- Support additional dental image formats.
+- Add interactive segmentation visualization.
+- Integrate quantitative evaluation metrics.
+- Improve processing speed and user experience.
+- Explore advanced deep learning architectures.
+
+## 👨‍💻 Author
+
+**Aman Tarikere**
+
+GitHub: https://github.com/aman13155
+
+## 🌍 Project Demo
+
+https://tooth-segmentation.onrender.com/
+
+---
+
+⭐ If you find this project interesting, consider starring the repository!
