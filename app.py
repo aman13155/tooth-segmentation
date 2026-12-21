@@ -63,13 +63,18 @@ def to_data_url(img_bgr):
 
 @app.get("/")
 def index():
-    cfg = {
-        "clientId": os.environ.get("GOOGLE_CLIENT_ID", ""),
-        "apiKey": os.environ.get("GOOGLE_API_KEY", ""),
-        "appId": os.environ.get("GOOGLE_APP_ID", ""),
-        "gemini": bool(GEMINI_API_KEY),
-    }
-    return render_template("index.html", cfg=cfg)
+    return render_template("index.html")
+
+
+@app.get("/config")
+def config():
+    """Public settings the page needs. Never put secret keys here."""
+    return jsonify(
+        clientId=os.environ.get("GOOGLE_CLIENT_ID", ""),
+        apiKey=os.environ.get("GOOGLE_API_KEY", ""),
+        appId=os.environ.get("GOOGLE_APP_ID", ""),
+        gemini=bool(GEMINI_API_KEY),
+    )
 
 
 @app.get("/samples")
