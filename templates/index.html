@@ -31,6 +31,12 @@ h2{font:400 22px/1.2 "Young Serif",Georgia,serif;margin:0 0 10px}
 @keyframes scan{to{top:100%}}
 @keyframes pulse{to{filter:brightness(1.25) contrast(1.1)}}
 #tag{position:absolute;left:10px;top:10px;background:rgba(11,16,20,.78);color:#fff;font-size:13px;padding:3px 10px;border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 26px}
+.triple figure{margin:0;background:#F8F9F7;padding:8px;border-radius:3px;box-shadow:0 0 0 1px var(--line);animation:rise .6s ease both}
+.triple figure:nth-child(2){animation-delay:.15s}.triple figure:nth-child(3){animation-delay:.3s}
+.triple img{display:block;width:100%;height:auto;background:var(--film)}
+.triple figcaption{text-align:center;font-weight:500;font-size:15px;padding:8px 0 2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .desk{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .readout{font:400 24px/1.25 "Young Serif",Georgia,serif;margin:0 0 14px;min-height:30px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -51,8 +57,8 @@ button.go:hover,a.btn:hover{background:#0F1B27}
 :focus-visible{outline:3px solid var(--amber-d);outline-offset:2px}
 .note{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;max-width:70ch}
 [hidden]{display:none!important}
-@media(max-width:820px){.hero,.desk{grid-template-columns:1fr}.desk{gap:28px}#hero3d{height:210px}}
-@media(prefers-reduced-motion:reduce){ #stage.scanning::after,#stage.scanning #base{animation:none}}
+@media(max-width:820px){.triple{grid-template-columns:1fr}.hero,.desk{grid-template-columns:1fr}.desk{gap:28px}#hero3d{height:210px}}
+@media(prefers-reduced-motion:reduce){ .triple figure{animation:none} #stage.scanning::after,#stage.scanning #base{animation:none}}
 </style>
 </head>
 <body>
@@ -73,6 +79,12 @@ button.go:hover,a.btn:hover{background:#0F1B27}
       <div id="handle" role="slider" aria-label="Compare original and segmentation" aria-valuemin="0" aria-valuemax="100" tabindex="0"></div>
       <span id="tag">Example</span>
     </div>
+  </section>
+
+  <section id="triple" class="triple" hidden aria-label="Results">
+    <figure><img id="t1" alt="Original X-ray"><figcaption>Original</figcaption></figure>
+    <figure><img id="t2" alt="Predicted tooth mask"><figcaption>Mask</figcaption></figure>
+    <figure><img id="t3" alt="Mask overlaid on the X-ray"><figcaption>Overlay</figcaption></figure>
   </section>
 
   <div class="desk">
@@ -221,7 +233,7 @@ async function showExample(s){
 
 async function run(f){
   if(!f)return;
-  stopAll();manual=false;$("dl").hidden=true;$("cov").textContent="";viz("scan");
+  stopAll();manual=false;$("dl").hidden=true;$("triple").hidden=true;$("cov").textContent="";viz("scan");
   stage.hidden=false;tag.textContent="Analyzing";
   base.src=URL.createObjectURL(f);over.removeAttribute("src");setPos(0);stage.classList.add("scanning");
   say("Analyzing the X-ray. The first run can take a minute while the model loads.");
@@ -232,6 +244,7 @@ async function run(f){
     const d=await r.json();
     if(!r.ok)throw new Error(d.error||"Something went wrong.");
     base.src=d.original;over.src=await tint(d.mask);
+    $("t1").src=d.original;$("t2").src=d.mask;$("t3").src=d.overlay;$("triple").hidden=false;
     stage.classList.remove("scanning");tag.textContent="Model prediction";viz("done");
     $("dl").href=d.overlay;$("dl").hidden=false;last={coverage:d.coverage,regions:d.regions};
     $("aiOut").textContent="";$("ai").hidden=!CFG.gemini;say("Done. Drag the handle to compare.");
