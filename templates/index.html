@@ -52,7 +52,7 @@ button.go:hover,a.btn:hover{background:#0F1B27}
 .note{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;max-width:70ch}
 [hidden]{display:none!important}
 @media(max-width:820px){.hero,.desk{grid-template-columns:1fr}.desk{gap:28px}#hero3d{height:210px}}
-@media(prefers-reduced-motion:reduce){#stage.scanning::after,#stage.scanning #base{animation:none}}
+@media(prefers-reduced-motion:reduce){ #stage.scanning::after,#stage.scanning #base{animation:none}}
 </style>
 </head>
 <body>
@@ -103,7 +103,7 @@ button.go:hover,a.btn:hover{background:#0F1B27}
 
   <p class="note">Research prototype. Results are not a medical diagnosis and must be reviewed by a qualified dentist.</p>
 </main>
-<script>const CFG={{ cfg|tojson }};</script>
+<script>let CFG={clientId:"",apiKey:"",appId:"",gemini:false};</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
@@ -199,7 +199,7 @@ function demoLoop(){ // example sweep, repeats until the user does something
 }
 function say(t,err){st.textContent=t;st.className=err?"err":""}
 
-// tint a white-on-black mask into translucent teal
+// tint a white-on-black mask into translucent amber
 function tint(url){return new Promise(res=>{const i=new Image();i.onload=()=>{
   const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;
   const x=c.getContext("2d");x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;
@@ -247,7 +247,7 @@ function countUp(target){
 
 const file=$("file"),drop=$("drop");
 $("ai").addEventListener("click",explain);
-if(CFG.clientId&&CFG.apiKey){$("drive").hidden=false;$("drive").addEventListener("click",driveImport)}
+fetch("/config").then(r=>r.json()).then(c=>{CFG=c;if(CFG.clientId&&CFG.apiKey){$("drive").hidden=false;$("drive").addEventListener("click",driveImport)}}).catch(()=>{});
 file.addEventListener("change",()=>run(file.files[0]));
 ["dragenter","dragover"].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove("over")}));
